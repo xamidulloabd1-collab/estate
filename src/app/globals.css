@@ -1,26 +1,23 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F6F3EC;
+  --fg: #1F2421;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body { background: var(--bg); color: var(--fg); }
+* { border-color: rgba(31,36,33,.08); }
+.estate-grid {
+  background-image:
+    linear-gradient(rgba(31,36,33,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,36,33,.05) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.card { @apply bg-white border border-graphite/10 rounded-2xl shadow-estate; }
+.btn { @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition; }
+.btn-primary { @apply btn bg-graphite text-ivory hover:bg-graphite-700; }
+.btn-olive { @apply btn bg-olive text-white hover:bg-olive-600; }
+.btn-ghost { @apply btn border border-graphite/15 hover:bg-graphite/5; }
+.input { @apply w-full rounded-xl border border-graphite/15 bg-white px-3 py-2 text-sm outline-none focus:border-olive; }
+.badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
