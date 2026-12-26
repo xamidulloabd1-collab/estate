@@ -1,23 +1,95 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-graphite: #1F2421;
+  --color-graphite-900: #141815;
+  --color-graphite-700: #2C332E;
+  --color-ivory: #F6F3EC;
+  --color-ivory-200: #EDE8DD;
+  --color-olive: #5B6B4A;
+  --color-olive-600: #4A5A3B;
+  --color-olive-300: #8A9A78;
+  --color-limestone: #D8CFC0;
+  --color-copper: #B87333;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --shadow-estate: 0 1px 2px rgba(20,24,21,.06), 0 8px 24px rgba(20,24,21,.06);
+}
 
 :root {
   --bg: #F6F3EC;
   --fg: #1F2421;
 }
-html, body { background: var(--bg); color: var(--fg); }
-* { border-color: rgba(31,36,33,.08); }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+* {
+  border-color: rgba(31,36,33,.08);
+}
+
 .estate-grid {
   background-image:
     linear-gradient(rgba(31,36,33,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(31,36,33,.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
-.card { @apply bg-white border border-graphite/10 rounded-2xl shadow-estate; }
-.btn { @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition; }
-.btn-primary { @apply btn bg-graphite text-ivory hover:bg-graphite-700; }
-.btn-olive { @apply btn bg-olive text-white hover:bg-olive-600; }
-.btn-ghost { @apply btn border border-graphite/15 hover:bg-graphite/5; }
-.input { @apply w-full rounded-xl border border-graphite/15 bg-white px-3 py-2 text-sm outline-none focus:border-olive; }
-.badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+
+/* Komponent klasslari — @apply o'rniga oddiy CSS */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(31,36,33,.1);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(20,24,21,.06), 0 8px 24px rgba(20,24,21,.06);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all .15s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #1F2421;
+  color: #F6F3EC;
+}
+.btn-primary:hover { background: #2C332E; }
+
+.btn-olive {
+  background: #5B6B4A;
+  color: #ffffff;
+}
+.btn-olive:hover { background: #4A5A3B; }
+
+.btn-ghost {
+  border: 1px solid rgba(31,36,33,.15);
+  background: transparent;
+}
+.btn-ghost:hover { background: rgba(31,36,33,.05); }
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(31,36,33,.15);
+  background: #ffffff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+}
+.input:focus { border-color: #5B6B4A; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
